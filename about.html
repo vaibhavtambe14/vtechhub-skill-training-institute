@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — VTechHub</title>
+  <script>
+  // Apply saved theme immediately to prevent flash
+  (function(){
+    var t = localStorage.getItem('vtechhub-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="icon" type="image/png" href="logo-transparent.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="logo-transparent.png" alt="VTechHub Logo" class="logo-img logo-dark"/><img src="icon.png" alt="VTechHub Logo" class="logo-img logo-light"/></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+    <div class="nav-auth-btns">
+      <button class="btn-nav-login" onclick="openAuthModal('login')">Log In</button>
+      <button class="btn-nav-signup" onclick="openAuthModal('signup')">Sign Up</button>
+    </div>
+    <div class="nav-user-wrap" style="display:none;position:relative;">
+      <div class="nav-user">
+        <div class="nav-user-avatar">VT</div>
+        <span class="nav-user-name">User</span>
+        <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+        <div class="nav-user-dropdown">
+          <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+          <a href="courses.html"><i class="fas fa-book"></i> My Courses</a>
+          <hr/>
+          <button class="logout btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" class="btn-enroll">Start Your Career Journey</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="hero-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="grid-overlay"></div></div>
+  <div class="page-hero-content reveal">
+    <p class="section-tag">Our Story</p>
+    <h1 class="page-hero-title">About <span class="gradient-text">VTechHub</span></h1>
+    <p>Transforming learners into skilled professionals since 2023</p>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-item reveal"><span class="stat-num">500+</span><span class="stat-label">Students Trained</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal" style="animation-delay:.1s"><span class="stat-num">20+</span><span class="stat-label">Courses Available</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal" style="animation-delay:.2s"><span class="stat-num">50+</span><span class="stat-label">Hiring Partners</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal" style="animation-delay:.3s"><span class="stat-num">95%</span><span class="stat-label">Placement Rate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section-pad">
+  <div class="container">
+    <div class="about-story reveal">
+      <div class="about-text">
+        <p class="section-tag">Our Mission</p>
+        <h2 class="section-title">Bridging Education &<br/><span class="gradient-text">Employability</span></h2>
+        <p>VTechHub was born from a simple observation: thousands of students graduate every year with degrees but without the practical skills employers actually need. The gap between academic education and industry requirements was costing students their career opportunities.</p>
+        <p style="margin-top:1rem">We built VTechHub to solve this exact problem — an EdTech platform that combines structured learning, real-world projects, meaningful internships, and career support into one seamless system. Especially for students from Tier 2 and Tier 3 cities who deserve the same quality of education as students in metro cities.</p>
+        <div class="vm-list">
+          <div class="vm-item"><i class="fas fa-check-circle"></i> Provide practical and affordable IT education</div>
+          <div class="vm-item"><i class="fas fa-check-circle"></i> Integrate learning with real-world project experience</div>
+          <div class="vm-item"><i class="fas fa-check-circle"></i> Enable students to transition from learning to earning</div>
+          <div class="vm-item"><i class="fas fa-check-circle"></i> Support career growth through mentorship and placement guidance</div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="vision-card">
+          <div class="vc-icon"><i class="fas fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>To build a leading EdTech platform that transforms learners into skilled professionals ready for real-world challenges.</p>
+        </div>
+        <div class="vision-card" style="animation-delay:.15s">
+          <div class="vc-icon" style="background:linear-gradient(135deg,#06B6D4,#22C55E)"><i class="fas fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>Provide practical, affordable IT education integrated with real-world project experience and career support.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="cta-bg"><div class="blob blob-cta1"></div><div class="blob blob-cta2"></div></div>
+  <div class="container cta-content">
+    <h2>Be Part of the <span class="gradient-text">VTechHub Story</span></h2>
+    <p>Join hundreds of students who chose practical education over theory. Your career starts here.</p>
+    <a href="courses.html" class="btn-primary btn-lg">Explore Courses <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo-transparent.png" alt="VTechHub" class="footer-logo logo-dark"/><img src="icon.png" alt="VTechHub" class="footer-logo logo-light"/>
+      <p>Bridging the gap between education and employability.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li><li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul class="contact-info">
+      <li><i class="fas fa-envelope"></i> info@vtechhub.in</li>
+      <li><i class="fab fa-whatsapp"></i> +91 90223 02322</li>
+      <li><i class="fas fa-map-marker-alt"></i> Maharashtra, India</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VTechHub Skill Training Institute. All rights reserved. | <a href="admin.html" style="color:var(--text-dim);opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"><i class="fas fa-lock"></i> Admin</a></p></div>
+</footer>
+<script src="script.js"></script>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919022302322?text=Hi%20VTechHub!" class="floating-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- =============================================
+   AUTH MODAL
+   ============================================= -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuthModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign In</button>
+      <button class="auth-tab" data-tab="signup">Sign Up</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-logo"><img src="logo-transparent.png" alt="VTechHub" class="logo-dark"/><img src="icon.png" alt="VTechHub" class="logo-light"/></div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="panel-login">
+        <h2 class="auth-title">Welcome back! 👋</h2>
+        <p class="auth-subtitle">Sign in to access your courses and dashboard</p>
+        <div id="loginAlert" class="auth-alert"></div>
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email"/>
+            <span class="form-error" id="loginEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password"/>
+              <button type="button" class="pass-toggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="loginPasswordError"></span>
+          </div>
+          <div class="auth-row">
+            <label class="auth-check">
+              <input type="checkbox" id="rememberMe"/> Remember me
+            </label>
+            <button type="button" class="auth-forgot" id="forgotBtn">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn-auth">Sign In <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Don't have an account? <button data-switch="signup">Create one free</button></p>
+      </div>
+
+      <!-- SIGNUP PANEL -->
+      <div class="auth-panel" id="panel-signup">
+        <h2 class="auth-title">Join VTechHub 🚀</h2>
+        <p class="auth-subtitle">Create your free account and start learning today</p>
+        <div id="signupAlert" class="auth-alert"></div>
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="Your full name" autocomplete="name"/>
+            <span class="form-error" id="signupNameError"></span>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="signupEmail" placeholder="your@email.com" autocomplete="email"/>
+            <span class="form-error" id="signupEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="signupPassword" placeholder="Create a strong password" autocomplete="new-password"/>
+              <button type="button" class="pass-toggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="signupPasswordError"></span>
+          </div>
+          <button type="submit" class="btn-auth">Create Account <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Already have an account? <button data-switch="login">Sign in</button></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

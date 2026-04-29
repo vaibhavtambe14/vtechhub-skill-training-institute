@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard — VTechHub</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <script>
+  (function(){
+    var t = localStorage.getItem('vtechhub-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="icon" type="image/png" href="logo-transparent.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+
+<script>
+  // Simple auth check
+  (function() {
+    try {
+      const user = JSON.parse(localStorage.getItem('vtechhub-user'));
+      if (!user || user.role !== 'user') {
+        window.location.href = 'index.html';
+      }
+    } catch(e) {
+      window.location.href = 'index.html';
+    }
+  })();
+</script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="logo-transparent.png" alt="VTechHub Logo" class="logo-img logo-dark"/><img src="icon.png" alt="VTechHub Logo" class="logo-img logo-light"/></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+    <a href="contact.html" class="btn-enroll">Start Your Career Journey</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="grid-overlay"></div></div>
+  <div class="page-hero-content reveal">
+    <p class="section-tag"><i class="fas fa-user"></i> Welcome</p>
+    <h1 class="page-hero-title">User <span class="gradient-text">Dashboard</span></h1>
+    <p>View your enrolled courses and profile details</p>
+  </div>
+</section>
+
+<!-- USER PANEL -->
+    <div class="admin-header reveal">
+      <div>
+        <h2><i class="fas fa-user" style="color:var(--primary-light); margin-right:.5rem"></i> My Profile</h2>
+      </div>
+    </div>
+    <div class="admin-table-wrap reveal" style="padding: 2rem;">
+      <h3>Welcome to your learning dashboard!</h3>
+      <p style="margin-top: 1rem;">Here you can manage your courses, view your progress, and edit your profile details.</p>
+      <br>
+      <a href="courses.html" class="btn-primary">Browse Courses</a>
+    </div>
+</div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo-transparent.png" alt="VTechHub" class="footer-logo logo-dark"/><img src="icon.png" alt="VTechHub" class="footer-logo logo-light"/>
+      <p>Bridging the gap between education and employability.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li><li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul class="contact-info">
+      <li><i class="fas fa-envelope"></i> info@vtechhub.in</li>
+      <li><i class="fab fa-whatsapp"></i> +91 90223 02322</li>
+      <li><i class="fas fa-map-marker-alt"></i> Maharashtra, India</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VTechHub Skill Training Institute. All rights reserved.</p></div>
+</footer>
+
+<script src="script.js"></script>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919022302322?text=Hi%20VTechHub!" class="floating-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+/* =============================================
+   ADMIN PANEL — Student Data Management
+   ============================================= */
+(function() {
+  const STORAGE_KEY = 'vtechhub-students';
+  const tbody = document.getElementById('adminTableBody');
+  const emptyEl = document.getElementById('adminEmpty');
+  const totalEl = document.getElementById('totalStudents');
+  const searchInput = document.getElementById('adminSearch');
+  const clearAllBtn = document.getElementById('clearAllBtn');
+  const exportBtn = document.getElementById('exportBtn');
+
+  if (!tbody) return;
+
+  function getStudents() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function saveStudents(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function renderTable(filter) {
+    let students = getStudents();
+    filter = (filter || '').toLowerCase().trim();
+
+    if (filter) {
+      students = students.filter(s =>
+        (s.name || '').toLowerCase().includes(filter) ||
+        (s.email || '').toLowerCase().includes(filter) ||
+        (s.phone || '').toLowerCase().includes(filter) ||
+        (s.course || '').toLowerCase().includes(filter)
+      );
+    }
+
+    totalEl.textContent = getStudents().length;
+    tbody.innerHTML = '';
+
+    if (students.length === 0) {
+      emptyEl.style.display = 'block';
+      document.getElementById('adminTable').querySelector('thead').style.display = 'none';
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+    document.getElementById('adminTable').querySelector('thead').style.display = '';
+
+    students.forEach((s, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td><strong style="color:var(--text)">${escapeHtml(s.name || '—')}</strong></td>
+        <td>${escapeHtml(s.email || '—')}</td>
+        <td>${escapeHtml(s.phone || '—')}</td>
+        <td><span class="tag">${escapeHtml(s.course || 'General Inquiry')}</span></td>
+        <td>${escapeHtml(s.date || '—')}</td>
+        <td><button class="btn-delete-row" data-ts="${s.timestamp}"><i class="fas fa-trash"></i> Delete</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Attach delete event listeners
+    tbody.querySelectorAll('.btn-delete-row').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ts = parseInt(btn.dataset.ts);
+        if (confirm('Delete this student record?')) {
+          let data = getStudents();
+          data = data.filter(s => s.timestamp !== ts);
+          saveStudents(data);
+          renderTable(searchInput.value);
+        }
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Search
+  searchInput.addEventListener('input', () => {
+    renderTable(searchInput.value);
+  });
+
+  // Clear All
+  clearAllBtn.addEventListener('click', () => {
+    const students = getStudents();
+    if (students.length === 0) {
+      alert('No student data to clear.');
+      return;
+    }
+    if (confirm('Are you sure you want to delete ALL ' + students.length + ' student records? This cannot be undone.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTable();
+    }
+  });
+
+  // Export CSV
+  exportBtn.addEventListener('click', () => {
+    const students = getStudents();
+    if (students.length === 0) {
+      alert('No student data to export.');
+      return;
+    }
+    const headers = ['Name', 'Email', 'Phone', 'Course', 'Date'];
+    const rows = students.map(s => [
+      '"' + (s.name || '').replace(/"/g, '""') + '"',
+      '"' + (s.email || '').replace(/"/g, '""') + '"',
+      '"' + (s.phone || '').replace(/"/g, '""') + '"',
+      '"' + (s.course || '').replace(/"/g, '""') + '"',
+      '"' + (s.date || '').replace(/"/g, '""') + '"'
+    ]);
+    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'vtechhub-students-' + new Date().toISOString().split('T')[0] + '.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Initial render
+  renderTable();
+})();
+</script>
+
+</body>
+</html>

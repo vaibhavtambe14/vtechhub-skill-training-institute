@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile — VTechHub</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <script>
+  (function(){
+    var t = localStorage.getItem('vtechhub-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+  </script>
+  <link rel="icon" type="image/png" href="logo-transparent.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>
+  (function() {
+    try {
+      const user = JSON.parse(localStorage.getItem('vtechhub-user'));
+      if (!user) { window.location.href = 'index.html'; }
+    } catch(e) { window.location.href = 'index.html'; }
+  })();
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-transparent.png" alt="VTechHub Logo" class="logo-img logo-dark"/>
+      <img src="icon.png" alt="VTechHub Logo" class="logo-img logo-light"/>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+    <div class="nav-user-wrap" style="display:flex;position:relative;">
+      <div class="nav-user">
+        <div class="nav-user-avatar">VT</div>
+        <span class="nav-user-name">User</span>
+        <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+        <div class="nav-user-dropdown">
+          <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+          <a href="courses.html"><i class="fas fa-book"></i> My Courses</a>
+          <hr/>
+          <button class="logout btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="grid-overlay"></div></div>
+  <div class="page-hero-content reveal">
+    <p class="section-tag"><i class="fas fa-user-circle"></i> My Account</p>
+    <h1 class="page-hero-title">My <span class="gradient-text">Profile</span></h1>
+    <p>View and manage your account details</p>
+  </div>
+</section>
+
+<!-- PROFILE CONTENT -->
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Profile Card -->
+    <div class="profile-main reveal">
+      <div class="profile-avatar-section">
+        <div class="profile-avatar-lg" id="profileAvatar">VT</div>
+        <h2 id="profileName">Loading...</h2>
+        <p class="profile-role" id="profileRole">Student</p>
+        <button class="btn-logout-profile btn-danger" id="profileLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+      <div class="profile-details-section">
+        <h3><i class="fas fa-id-card" style="color:var(--primary-light);margin-right:.5rem"></i> Account Details</h3>
+        <div class="profile-info-grid">
+          <div class="profile-info-item">
+            <span class="profile-info-label"><i class="fas fa-user"></i> Full Name</span>
+            <span class="profile-info-value" id="infoName">—</span>
+          </div>
+          <div class="profile-info-item">
+            <span class="profile-info-label"><i class="fas fa-envelope"></i> Email</span>
+            <span class="profile-info-value" id="infoEmail">—</span>
+          </div>
+          <div class="profile-info-item">
+            <span class="profile-info-label"><i class="fas fa-phone"></i> Phone</span>
+            <span class="profile-info-value" id="infoPhone">—</span>
+          </div>
+          <div class="profile-info-item">
+            <span class="profile-info-label"><i class="fas fa-shield-alt"></i> Role</span>
+            <span class="profile-info-value" id="infoRole">—</span>
+          </div>
+          <div class="profile-info-item">
+            <span class="profile-info-label"><i class="fas fa-calendar-alt"></i> Member Since</span>
+            <span class="profile-info-value" id="infoJoined">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enrolled Courses -->
+    <div class="profile-section reveal" style="margin-top:2.5rem;">
+      <div class="admin-header">
+        <h2><i class="fas fa-book-open" style="color:var(--primary-light);margin-right:.5rem"></i> Enrolled Courses</h2>
+      </div>
+      <div id="enrolledCourses" class="profile-courses-grid">
+        <!-- JS populates -->
+      </div>
+      <div id="noCoursesMsg" class="admin-empty" style="display:none;">
+        <i class="fas fa-graduation-cap"></i>
+        <p>No courses enrolled yet</p>
+        <span>Browse our courses and start your learning journey!</span>
+        <br/><br/>
+        <a href="courses.html" class="btn-primary">Browse Courses <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <!-- Activity -->
+    <div class="profile-section reveal" style="margin-top:2.5rem;">
+      <div class="admin-header">
+        <h2><i class="fas fa-chart-line" style="color:var(--accent);margin-right:.5rem"></i> Quick Stats</h2>
+      </div>
+      <div class="profile-stats-row">
+        <div class="profile-stat-card">
+          <div class="psc-icon" style="background:linear-gradient(135deg,#4F46E5,#06B6D4)"><i class="fas fa-book"></i></div>
+          <div><span class="psc-num" id="statCourses">0</span><span class="psc-label">Courses Enrolled</span></div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="psc-icon" style="background:linear-gradient(135deg,#22C55E,#06B6D4)"><i class="fas fa-certificate"></i></div>
+          <div><span class="psc-num" id="statCerts">0</span><span class="psc-label">Certificates</span></div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="psc-icon" style="background:linear-gradient(135deg,#F59E0B,#EF4444)"><i class="fas fa-clock"></i></div>
+          <div><span class="psc-num" id="statHours">0</span><span class="psc-label">Learning Hours</span></div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="psc-icon" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)"><i class="fas fa-tasks"></i></div>
+          <div><span class="psc-num" id="statProgress">0%</span><span class="psc-label">Avg. Progress</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo-transparent.png" alt="VTechHub" class="footer-logo logo-dark"/>
+      <img src="icon.png" alt="VTechHub" class="footer-logo logo-light"/>
+      <p>Bridging the gap between education and employability.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li><li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul class="contact-info">
+      <li><i class="fas fa-envelope"></i> info@vtechhub.in</li>
+      <li><i class="fab fa-whatsapp"></i> +91 90223 02322</li>
+      <li><i class="fas fa-map-marker-alt"></i> Maharashtra, India</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 VTechHub Skill Training Institute. All rights reserved.</p></div>
+</footer>
+
+<script src="script.js"></script>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919022302322?text=Hi%20VTechHub!" class="floating-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+(function() {
+  const user = JSON.parse(localStorage.getItem('vtechhub-user'));
+  if (!user) return;
+
+  // Get full user record from stored users
+  let fullUser = user;
+  try {
+    const users = JSON.parse(localStorage.getItem('vtechhub-users')) || [];
+    const found = users.find(u => u.email.toLowerCase() === user.email.toLowerCase());
+    if (found) fullUser = {...user, ...found};
+  } catch(e) {}
+
+  // Get enrolled courses
+  const enrollments = JSON.parse(localStorage.getItem('vtechhub-enrollments-' + user.email) || '[]');
+
+  // Avatar
+  const initials = (user.name || 'U').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('profileAvatar').textContent = initials;
+
+  // Name & Role
+  document.getElementById('profileName').textContent = user.name || 'User';
+  document.getElementById('profileRole').textContent = user.role === 'admin' ? 'Administrator' : 'Student';
+
+  // Info items
+  document.getElementById('infoName').textContent = user.name || '—';
+  document.getElementById('infoEmail').textContent = user.email || '—';
+  document.getElementById('infoPhone').textContent = fullUser.phone || 'Not provided';
+  document.getElementById('infoRole').textContent = user.role === 'admin' ? 'Admin' : 'Student';
+
+  // Member since
+  const joinDate = fullUser.joinedAt ? new Date(fullUser.joinedAt) : new Date();
+  document.getElementById('infoJoined').textContent = joinDate.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+
+  // Enrolled courses
+  const coursesContainer = document.getElementById('enrolledCourses');
+  const noMsg = document.getElementById('noCoursesMsg');
+
+  // Check contact form submissions for this user's course interest
+  const students = JSON.parse(localStorage.getItem('vtechhub-students') || '[]');
+  const mySubmissions = students.filter(s => s.email && s.email.toLowerCase() === user.email.toLowerCase());
+
+  const allCourses = [...enrollments];
+  mySubmissions.forEach(s => {
+    if (s.course && !allCourses.find(c => c.name === s.course)) {
+      allCourses.push({ name: s.course, date: s.date || 'N/A', progress: 0 });
+    }
+  });
+
+  if (allCourses.length === 0) {
+    noMsg.style.display = 'block';
+    coursesContainer.style.display = 'none';
+  } else {
+    noMsg.style.display = 'none';
+    coursesContainer.style.display = 'grid';
+    const courseColors = [
+      'linear-gradient(135deg,#4F46E5,#06B6D4)',
+      'linear-gradient(135deg,#06B6D4,#22C55E)',
+      'linear-gradient(135deg,#F59E0B,#EF4444)',
+      'linear-gradient(135deg,#8B5CF6,#4F46E5)',
+      'linear-gradient(135deg,#EC4899,#8B5CF6)'
+    ];
+    const courseIcons = ['fa-code','fa-laptop-code','fa-database','fa-server','fa-mobile-alt'];
+
+    allCourses.forEach((c, i) => {
+      const progress = c.progress || Math.floor(Math.random() * 40 + 5);
+      const card = document.createElement('div');
+      card.className = 'profile-course-card';
+      card.innerHTML = `
+        <div class="pcc-header" style="background:${courseColors[i % courseColors.length]}">
+          <i class="fas ${courseIcons[i % courseIcons.length]}"></i>
+        </div>
+        <div class="pcc-body">
+          <h4>${c.name || 'General Inquiry'}</h4>
+          <p class="pcc-date"><i class="fas fa-calendar"></i> Enrolled: ${c.date || 'Recently'}</p>
+          <div class="pcc-progress-wrap">
+            <div class="pcc-progress-bar">
+              <div class="pcc-progress-fill" style="width:${progress}%"></div>
+            </div>
+            <span class="pcc-progress-text">${progress}%</span>
+          </div>
+        </div>
+      `;
+      coursesContainer.appendChild(card);
+    });
+  }
+
+  // Stats
+  document.getElementById('statCourses').textContent = allCourses.length;
+  document.getElementById('statCerts').textContent = allCourses.filter(c => (c.progress || 0) >= 100).length;
+  document.getElementById('statHours').textContent = allCourses.length * 12;
+  const avgProg = allCourses.length ? Math.round(allCourses.reduce((sum, c) => sum + (c.progress || Math.floor(Math.random()*40+5)), 0) / allCourses.length) : 0;
+  document.getElementById('statProgress').textContent = avgProg + '%';
+
+  // Logout
+  document.getElementById('profileLogoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('vtechhub-user');
+    window.location.href = 'index.html';
+  });
+
+  // Update nav avatar
+  const navAvatar = document.querySelector('.nav-user-avatar');
+  const navName = document.querySelector('.nav-user-name');
+  if (navAvatar) navAvatar.textContent = initials;
+  if (navName) navName.textContent = user.name.split(' ')[0];
+})();
+</script>
+
+</body>
+</html>

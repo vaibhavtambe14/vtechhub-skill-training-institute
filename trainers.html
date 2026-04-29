@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trainers — VTechHub</title>
+  <script>
+  // Apply saved theme immediately to prevent flash
+  (function(){
+    var t = localStorage.getItem('vtechhub-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="icon" type="image/png" href="logo-transparent.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="logo-transparent.png" alt="VTechHub Logo" class="logo-img logo-dark"/><img src="icon.png" alt="VTechHub Logo" class="logo-img logo-light"/></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li>
+      <li><a href="trainers.html" class="active">Trainers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+    <div class="nav-auth-btns">
+      <button class="btn-nav-login" onclick="openAuthModal('login')">Log In</button>
+      <button class="btn-nav-signup" onclick="openAuthModal('signup')">Sign Up</button>
+    </div>
+    <div class="nav-user-wrap" style="display:none;position:relative;">
+      <div class="nav-user">
+        <div class="nav-user-avatar">VT</div>
+        <span class="nav-user-name">User</span>
+        <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+        <div class="nav-user-dropdown">
+          <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+          <a href="courses.html"><i class="fas fa-book"></i> My Courses</a>
+          <hr/>
+          <button class="logout btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" class="btn-enroll">Start Your Career Journey</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="hero-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="grid-overlay"></div></div>
+  <div class="page-hero-content reveal">
+    <p class="section-tag">Industry Experts</p>
+    <h1 class="page-hero-title">Meet Your <span class="gradient-text">Mentors</span></h1>
+    <p>Learn from professionals who have built real products in the industry</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- FEATURED TRAINER -->
+    <div class="featured-trainer reveal">
+      <div class="ft-avatar-wrap">
+        <img src="founder.jpeg" alt="Vaibhav Tambe" class="ft-avatar" style="object-fit:cover; border-radius:50%;">
+        <div class="ft-glow"></div>
+      </div>
+      <div class="ft-content">
+        <div class="ft-badge"><i class="fas fa-crown"></i> Founder & Lead Trainer</div>
+        <h2 class="ft-name">Vaibhav Tambe</h2>
+        <p class="ft-role">Backend Developer · API & Database Specialist</p>
+        <p class="ft-bio">"I believe every student from a Tier 2 or Tier 3 city deserves world-class IT education. My goal is to bridge the gap between college theory and what the industry actually needs. At VTechHub, we don't just teach — we build together."</p>
+        <div class="ft-skills">
+          <span class="skill-pill" style="--sc:#4F46E5">Node.js</span>
+          <span class="skill-pill" style="--sc:#22C55E">Python</span>
+          <span class="skill-pill" style="--sc:#F59E0B">PHP</span>
+          <span class="skill-pill" style="--sc:#06B6D4">MySQL</span>
+          <span class="skill-pill" style="--sc:#8B5CF6">MongoDB</span>
+          <span class="skill-pill" style="--sc:#EF4444">REST APIs</span>
+        </div>
+        <div class="ft-stats">
+          <div class="ft-stat"><span>2+</span><label>Years Experience</label></div>
+          <div class="ft-stat"><span>500+</span><label>Students Trained</label></div>
+          <div class="ft-stat"><span>20+</span><label>Courses Created</label></div>
+        </div>
+        <a href="contact.html" class="btn-primary"><i class="fab fa-linkedin"></i> Connect on LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- OTHER TRAINERS -->
+    <div class="section-header reveal" style="margin-top:4rem">
+      <p class="section-tag">Expert Team</p>
+      <h2 class="section-title">More <span class="gradient-text">Expert Trainers</span></h2>
+    </div>
+    <div class="trainers-grid">
+
+      <div class="trainer-card reveal">
+        <div class="tc-avatar" style="background:linear-gradient(135deg,#06B6D4,#22C55E)">AK</div>
+        <div class="tc-body">
+          <h3>Aakash Kumar</h3>
+          <p class="tc-role">Frontend Expert</p>
+          <p class="tc-bio">Specialist in modern React.js ecosystem with a passion for beautiful, accessible UI design.</p>
+          <div class="tc-skills">
+            <span class="skill-pill" style="--sc:#06B6D4">React.js</span>
+            <span class="skill-pill" style="--sc:#F59E0B">JavaScript</span>
+            <span class="skill-pill" style="--sc:#EC4899">CSS/SASS</span>
+          </div>
+          <div class="tc-meta">
+            <span><i class="fas fa-briefcase"></i> 3+ Years Exp.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal" style="animation-delay:.1s">
+        <div class="tc-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">SP</div>
+        <div class="tc-body">
+          <h3>Sneha Patil</h3>
+          <p class="tc-role">Java Backend Specialist</p>
+          <p class="tc-bio">Enterprise Java developer turned educator. Makes complex OOP concepts simple and practical for beginners.</p>
+          <div class="tc-skills">
+            <span class="skill-pill" style="--sc:#EF4444">Java</span>
+            <span class="skill-pill" style="--sc:#F59E0B">Spring Boot</span>
+            <span class="skill-pill" style="--sc:#8B5CF6">MySQL</span>
+          </div>
+          <div class="tc-meta">
+            <span><i class="fas fa-briefcase"></i> 4+ Years Exp.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal" style="animation-delay:.2s">
+        <div class="tc-avatar" style="background:linear-gradient(135deg,#8B5CF6,#4F46E5)">RM</div>
+        <div class="tc-body">
+          <h3>Rahul Mahale</h3>
+          <p class="tc-role">Database & DevOps Trainer</p>
+          <p class="tc-bio">Database architect with expertise in both relational and NoSQL databases. Cloud deployment enthusiast.</p>
+          <div class="tc-skills">
+            <span class="skill-pill" style="--sc:#4F46E5">MongoDB</span>
+            <span class="skill-pill" style="--sc:#22C55E">MySQL</span>
+            <span class="skill-pill" style="--sc:#06B6D4">Cloud/VPS</span>
+          </div>
+          <div class="tc-meta">
+            <span><i class="fas fa-briefcase"></i> 3+ Years Exp.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- JOIN CTA -->
+<section class="cta-section reveal" style="margin-top:0">
+  <div class="cta-bg"><div class="blob blob-cta1"></div><div class="blob blob-cta2"></div></div>
+  <div class="container cta-content">
+    <h2>Want to Learn from <span class="gradient-text">These Experts?</span></h2>
+    <p>Enroll in a course and get direct mentorship from our trainer team.</p>
+    <a href="courses.html" class="btn-primary btn-lg">Browse Courses <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo-transparent.png" alt="VTechHub" class="footer-logo logo-dark"/><img src="icon.png" alt="VTechHub" class="footer-logo logo-light"/>
+      <p>Bridging the gap between education and employability.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li><li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul class="contact-info">
+      <li><i class="fas fa-envelope"></i> info@vtechhub.in</li>
+      <li><i class="fab fa-whatsapp"></i> +91 90223 02322</li>
+      <li><i class="fas fa-map-marker-alt"></i> Maharashtra, India</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VTechHub Skill Training Institute. All rights reserved. | <a href="admin.html" style="color:var(--text-dim);opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"><i class="fas fa-lock"></i> Admin</a></p></div>
+</footer>
+<script src="script.js"></script>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919022302322?text=Hi%20VTechHub!" class="floating-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- =============================================
+   AUTH MODAL
+   ============================================= -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuthModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign In</button>
+      <button class="auth-tab" data-tab="signup">Sign Up</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-logo"><img src="logo-transparent.png" alt="VTechHub" class="logo-dark"/><img src="icon.png" alt="VTechHub" class="logo-light"/></div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="panel-login">
+        <h2 class="auth-title">Welcome back! 👋</h2>
+        <p class="auth-subtitle">Sign in to access your courses and dashboard</p>
+        <div id="loginAlert" class="auth-alert"></div>
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email"/>
+            <span class="form-error" id="loginEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password"/>
+              <button type="button" class="pass-toggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="loginPasswordError"></span>
+          </div>
+          <div class="auth-row">
+            <label class="auth-check">
+              <input type="checkbox" id="rememberMe"/> Remember me
+            </label>
+            <button type="button" class="auth-forgot" id="forgotBtn">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn-auth">Sign In <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Don't have an account? <button data-switch="signup">Create one free</button></p>
+      </div>
+
+      <!-- SIGNUP PANEL -->
+      <div class="auth-panel" id="panel-signup">
+        <h2 class="auth-title">Join VTechHub 🚀</h2>
+        <p class="auth-subtitle">Create your free account and start learning today</p>
+        <div id="signupAlert" class="auth-alert"></div>
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="Your full name" autocomplete="name"/>
+            <span class="form-error" id="signupNameError"></span>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="signupEmail" placeholder="your@email.com" autocomplete="email"/>
+            <span class="form-error" id="signupEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="signupPassword" placeholder="Create a strong password" autocomplete="new-password"/>
+              <button type="button" class="pass-toggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="signupPasswordError"></span>
+          </div>
+          <button type="submit" class="btn-auth">Create Account <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Already have an account? <button data-switch="login">Sign in</button></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

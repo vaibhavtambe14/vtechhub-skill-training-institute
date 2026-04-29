@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Courses — VTechHub</title>
+  <script>
+  // Apply saved theme immediately to prevent flash
+  (function(){
+    var t = localStorage.getItem('vtechhub-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="icon" type="image/png" href="logo-transparent.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="logo-transparent.png" alt="VTechHub Logo" class="logo-img logo-dark"/><img src="icon.png" alt="VTechHub Logo" class="logo-img logo-light"/></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html" class="active">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+    <div class="nav-auth-btns">
+      <button class="btn-nav-login" onclick="openAuthModal('login')">Log In</button>
+      <button class="btn-nav-signup" onclick="openAuthModal('signup')">Sign Up</button>
+    </div>
+    <div class="nav-user-wrap" style="display:none;position:relative;">
+      <div class="nav-user">
+        <div class="nav-user-avatar">VT</div>
+        <span class="nav-user-name">User</span>
+        <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+        <div class="nav-user-dropdown">
+          <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+          <a href="courses.html"><i class="fas fa-book"></i> My Courses</a>
+          <hr/>
+          <button class="logout btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" class="btn-enroll">Start Your Career Journey</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="grid-overlay"></div></div>
+  <div class="page-hero-content reveal">
+    <p class="section-tag">Skill-Based Training</p>
+    <h1 class="page-hero-title">All <span class="gradient-text">Courses</span></h1>
+    <p>Practical, industry-aligned programs designed to make you job-ready</p>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section-pad">
+  <div class="container">
+    <!-- FILTER BAR -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All Courses</button>
+      <button class="filter-btn" data-filter="frontend">Frontend</button>
+      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+      <button class="filter-btn" data-filter="backend">Backend</button>
+      <button class="filter-btn" data-filter="database">Database</button>
+    </div>
+
+    <div class="courses-grid-full" id="coursesGrid">
+
+      <div class="course-card-full reveal" data-cat="frontend">
+        <div class="ccf-top" style="background:linear-gradient(135deg,#4F46E5,#06B6D4)">
+          <i class="fab fa-html5 ccf-icon"></i>
+          <div><span class="ccf-level beginner">Beginner</span><br><span class="seats-tag"><i class="fas fa-fire"></i> Seats filling fast!</span></div>
+        </div>
+        <div class="ccf-body">
+          <h3>Frontend Development</h3>
+          <p>Master modern web design with HTML5, CSS3, JavaScript and Bootstrap. Build responsive, beautiful websites from scratch.</p>
+          <div class="course-tags">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span>
+          </div>
+          <ul class="ccf-features">
+            <li><i class="fas fa-check"></i> 8 Weeks Intensive Training</li>
+            <li><i class="fas fa-check"></i> 3 Real-World Projects</li>
+            <li><i class="fas fa-check"></i> Certificate on Completion</li>
+            <li><i class="fas fa-check"></i> Career Support Included</li>
+          </ul>
+          <div class="ccf-footer">
+            <span class="price">₹999</span>
+            <a href="contact.html" class="btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-full reveal" data-cat="fullstack" style="animation-delay:.1s">
+        <div class="ccf-top" style="background:linear-gradient(135deg,#06B6D4,#22C55E)">
+          <i class="fab fa-react ccf-icon"></i>
+          <div><span class="ccf-level intermediate">Intermediate</span><br><span class="seats-tag"><i class="fas fa-fire"></i> Seats filling fast!</span></div>
+        </div>
+        <div class="ccf-body">
+          <h3>Full Stack Development (MERN)</h3>
+          <p>Become a complete web developer using MongoDB, Express, React and Node.js. Build end-to-end applications.</p>
+          <div class="course-tags">
+            <span class="tag">MongoDB</span><span class="tag">Express.js</span><span class="tag">React.js</span><span class="tag">Node.js</span>
+          </div>
+          <ul class="ccf-features">
+            <li><i class="fas fa-check"></i> 16 Weeks Full Program</li>
+            <li><i class="fas fa-check"></i> 5 Real-World Projects</li>
+            <li><i class="fas fa-check"></i> Internship Opportunity</li>
+            <li><i class="fas fa-check"></i> Placement Assistance</li>
+          </ul>
+          <div class="ccf-footer">
+            <span class="price">₹4,999</span>
+            <a href="contact.html" class="btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-full reveal" data-cat="backend" style="animation-delay:.2s">
+        <div class="ccf-top" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">
+          <i class="fab fa-python ccf-icon"></i>
+          <div><span class="ccf-level intermediate">Intermediate</span><br><span class="seats-tag"><i class="fas fa-fire"></i> Seats filling fast!</span></div>
+        </div>
+        <div class="ccf-body">
+          <h3>Backend Development</h3>
+          <p>Learn server-side development using Java, Python and PHP. Build powerful APIs, handle databases, and secure web applications.</p>
+          <div class="course-tags">
+            <span class="tag">Java</span><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">REST APIs</span>
+          </div>
+          <ul class="ccf-features">
+            <li><i class="fas fa-check"></i> 12 Weeks Training</li>
+            <li><i class="fas fa-check"></i> API Development Focus</li>
+            <li><i class="fas fa-check"></i> Real Project Assignments</li>
+            <li><i class="fas fa-check"></i> Certificate + Mentorship</li>
+          </ul>
+          <div class="ccf-footer">
+            <span class="price">₹2,999</span>
+            <a href="contact.html" class="btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-full reveal" data-cat="database" style="animation-delay:.3s">
+        <div class="ccf-top" style="background:linear-gradient(135deg,#8B5CF6,#4F46E5)">
+          <i class="fas fa-database ccf-icon"></i>
+          <div><span class="ccf-level beginner">Beginner</span><br><span class="seats-tag"><i class="fas fa-fire"></i> Seats filling fast!</span></div>
+        </div>
+        <div class="ccf-body">
+          <h3>Database Management</h3>
+          <p>Master MySQL and MongoDB — the two most in-demand database technologies. Learn queries, optimization, and real-world schema design.</p>
+          <div class="course-tags">
+            <span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQL</span><span class="tag">NoSQL</span>
+          </div>
+          <ul class="ccf-features">
+            <li><i class="fas fa-check"></i> 6 Weeks Program</li>
+            <li><i class="fas fa-check"></i> Query Optimization</li>
+            <li><i class="fas fa-check"></i> Schema Design Projects</li>
+            <li><i class="fas fa-check"></i> Certificate Included</li>
+          </ul>
+          <div class="ccf-footer">
+            <span class="price">₹1,499</span>
+            <a href="contact.html" class="btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-full reveal" data-cat="frontend" style="animation-delay:.1s">
+        <div class="ccf-top" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">
+          <i class="fab fa-css3-alt ccf-icon"></i>
+          <div><span class="ccf-level beginner">Beginner</span><br><span class="seats-tag"><i class="fas fa-fire"></i> Seats filling fast!</span></div>
+        </div>
+        <div class="ccf-body">
+          <h3>CSS & UI Design</h3>
+          <p>Deep dive into modern CSS — Flexbox, Grid, Animations, and advanced styling techniques. Create stunning visual interfaces.</p>
+          <div class="course-tags">
+            <span class="tag">CSS3</span><span class="tag">Flexbox</span><span class="tag">Grid</span><span class="tag">Animations</span>
+          </div>
+          <ul class="ccf-features">
+            <li><i class="fas fa-check"></i> 4 Weeks Focused Training</li>
+            <li><i class="fas fa-check"></i> UI Design Principles</li>
+            <li><i class="fas fa-check"></i> 2 Portfolio Projects</li>
+            <li><i class="fas fa-check"></i> Certificate on Completion</li>
+          </ul>
+          <div class="ccf-footer">
+            <span class="price">₹499</span>
+            <a href="contact.html" class="btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card-full reveal" data-cat="fullstack" style="animation-delay:.2s">
+        <div class="ccf-top" style="background:linear-gradient(135deg,#14B8A6,#06B6D4)">
+          <i class="fab fa-node-js ccf-icon"></i>
+          <div><span class="ccf-level intermediate">Intermediate</span><br><span class="seats-tag"><i class="fas fa-fire"></i> Seats filling fast!</span></div>
+        </div>
+        <div class="ccf-body">
+          <h3>Node.js & Express APIs</h3>
+          <p>Build scalable RESTful APIs with Node.js and Express. Learn authentication, middleware, file uploads, and production deployment.</p>
+          <div class="course-tags">
+            <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">JWT</span><span class="tag">REST</span>
+          </div>
+          <ul class="ccf-features">
+            <li><i class="fas fa-check"></i> 8 Weeks Training</li>
+            <li><i class="fas fa-check"></i> API + Auth Projects</li>
+            <li><i class="fas fa-check"></i> Deployment on Cloud</li>
+            <li><i class="fas fa-check"></i> Mentorship Included</li>
+          </ul>
+          <div class="ccf-footer">
+            <span class="price">₹1,999</span>
+            <a href="contact.html" class="btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING NOTE -->
+<section class="pricing-note reveal">
+  <div class="container">
+    <div class="pricing-note-card">
+      <i class="fas fa-tag"></i>
+      <div>
+        <h3>Affordable Pricing for Every Student</h3>
+        <p>All programs range from <strong>₹499 to ₹4,999</strong>. Free demo sessions available before enrollment. EMI options on request.</p>
+      </div>
+      <a href="contact.html" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo-transparent.png" alt="VTechHub" class="footer-logo logo-dark"/><img src="icon.png" alt="VTechHub" class="footer-logo logo-light"/>
+      <p>Bridging the gap between education and employability.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li>
+      <li><a href="internship.html">Internship</a></li><li><a href="trainers.html">Trainers</a></li>
+      <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul class="contact-info">
+      <li><i class="fas fa-envelope"></i> info@vtechhub.in</li>
+      <li><i class="fab fa-whatsapp"></i> +91 90223 02322</li>
+      <li><i class="fas fa-map-marker-alt"></i> Maharashtra, India</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VTechHub Skill Training Institute. All rights reserved. | <a href="admin.html" style="color:var(--text-dim);opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"><i class="fas fa-lock"></i> Admin</a></p></div>
+</footer>
+
+<script src="script.js"></script>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919876543210?text=Hi%20VTechHub%2C%20I%20want%20to%20know%20more%20about%20your%20courses!" class="floating-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- =============================================
+   AUTH MODAL
+   ============================================= -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuthModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign In</button>
+      <button class="auth-tab" data-tab="signup">Sign Up</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-logo"><img src="logo-transparent.png" alt="VTechHub" class="logo-dark"/><img src="icon.png" alt="VTechHub" class="logo-light"/></div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="panel-login">
+        <h2 class="auth-title">Welcome back! 👋</h2>
+        <p class="auth-subtitle">Sign in to access your courses and dashboard</p>
+        <div id="loginAlert" class="auth-alert"></div>
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email"/>
+            <span class="form-error" id="loginEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password"/>
+              <button type="button" class="pass-toggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="loginPasswordError"></span>
+          </div>
+          <div class="auth-row">
+            <label class="auth-check">
+              <input type="checkbox" id="rememberMe"/> Remember me
+            </label>
+            <button type="button" class="auth-forgot" id="forgotBtn">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn-auth">Sign In <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Don't have an account? <button data-switch="signup">Create one free</button></p>
+      </div>
+
+      <!-- SIGNUP PANEL -->
+      <div class="auth-panel" id="panel-signup">
+        <h2 class="auth-title">Join VTechHub 🚀</h2>
+        <p class="auth-subtitle">Create your free account and start learning today</p>
+        <div id="signupAlert" class="auth-alert"></div>
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="Your full name" autocomplete="name"/>
+            <span class="form-error" id="signupNameError"></span>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="signupEmail" placeholder="your@email.com" autocomplete="email"/>
+            <span class="form-error" id="signupEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="signupPassword" placeholder="Create a strong password" autocomplete="new-password"/>
+              <button type="button" class="pass-toggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="signupPasswordError"></span>
+          </div>
+          <button type="submit" class="btn-auth">Create Account <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Already have an account? <button data-switch="login">Sign in</button></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
